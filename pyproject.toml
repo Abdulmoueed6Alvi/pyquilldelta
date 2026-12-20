@@ -1,0 +1,68 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pyquilldelta"
+version = "0.1.0"
+description = "Quill's Delta format for Python: compose, transform, diff and invert rich text changes from Quill editors with the same results as quill-delta 5.1.0. Pure Python, no dependencies."
+readme = "README.md"
+license = "MIT AND BSD-3-Clause AND Apache-2.0"
+license-files = ["LICENSE", "NOTICE", "LICENSE-APACHE"]
+authors = [{ name = "Abdul Moueed Alvi" }]
+requires-python = ">=3.10"
+dependencies = []
+keywords = ["quill", "quill-delta", "delta", "rich-text", "operational-transformation", "ot", "collaborative-editing", "wysiwyg", "django", "fastapi"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Text Processing",
+    "Topic :: Text Editors :: Word Processors",
+    "Topic :: Software Development :: Libraries",
+    "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://github.com/Abdulmoueed6Alvi/pyquilldelta"
+Source = "https://github.com/Abdulmoueed6Alvi/pyquilldelta"
+Issues = "https://github.com/Abdulmoueed6Alvi/pyquilldelta/issues"
+Changelog = "https://github.com/Abdulmoueed6Alvi/pyquilldelta/blob/main/CHANGELOG.md"
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "ruff>=0.5", "mypy>=1.10"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "examples", "README.md", "CHANGELOG.md", "LICENSE", "NOTICE", "LICENSE-APACHE"]
+exclude = ["tests/js/node_modules"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pyquilldelta"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM"]
+ignore = ["UP006", "UP007", "UP035", "UP045", "E741"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+files = ["src/pyquilldelta"]
+
+[tool.ruff.format]
+exclude = ["*.md"]
